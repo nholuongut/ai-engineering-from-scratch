@@ -1,0 +1,78 @@
+{
+  "lesson": "02-rewoo-plan-and-execute",
+  "title": "ReWOO and Plan-and-Execute: Decoupled Planning",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the three-role split that defines ReWOO?",
+      "options": [
+        "Planner, Workers, Solver",
+        "Reader, Writer, Reviewer",
+        "Generator, Critic, Optimizer",
+        "Actor, Evaluator, Reflector"
+      ],
+      "correct": 0,
+      "explanation": "ReWOO separates a Planner that emits a DAG, Workers that fetch evidence, and a Solver that composes the final answer."
+    },
+    {
+      "stage": "check",
+      "question": "HotpotQA accuracy rose from 40.8% to 42.4%. What was the gain in percentage points?",
+      "options": [
+        "0.4 percentage points",
+        "4.0 percentage points",
+        "1.6 percentage points",
+        "3.9 percentage points"
+      ],
+      "correct": 2,
+      "explanation": "Subtract 40.8 from 42.4 to get 1.6 percentage points. Dividing 1.6 by 40.8 gives the relative gain of about 3.9%."
+    },
+    {
+      "stage": "check",
+      "question": "What does a placeholder like #E1 inside a ReWOO plan node mean?",
+      "options": [
+        "A reference replaced at dispatch time by the output of an earlier worker node",
+        "A planner version identifier that tells workers which plan revision to run",
+        "An error code returned by worker 1 when its tool call fails to complete",
+        "A retry counter that limits evidence fetching attempts for the first node"
+      ],
+      "correct": 0,
+      "explanation": "Plan nodes use evidence references like #E1, #E2 that the executor substitutes with the output of upstream workers."
+    },
+    {
+      "stage": "check",
+      "question": "E2 fails with a 503. E3 needs #E2 and E4 is independent. Which steps should the executor run next?",
+      "options": [
+        "Block E3 and run E4 with its own inputs",
+        "Run E3 with the error text and continue with E4",
+        "Stop both E3 and E4 until the service recovers",
+        "Restart the entire plan with a new model"
+      ],
+      "correct": 0,
+      "explanation": "E3 needs a population. Passing the error text risks treating 503 as data. E4 has no dependency on E2."
+    },
+    {
+      "stage": "post",
+      "question": "Which task shape best fits Plan-and-Act over plain ReWOO?",
+      "options": [
+        "A pure arithmetic question with a single numeric answer",
+        "A 40-step web or mobile navigation trajectory",
+        "A two-step factoid lookup from one search page",
+        "A single-turn classification of one short message"
+      ],
+      "correct": 1,
+      "explanation": "Plan-and-Act trains a planner from action sequences. Its executor uses those plans to guide individual actions during a long task."
+    },
+    {
+      "stage": "post",
+      "question": "What does ReWOO's planner distillation result imply for production agents?",
+      "options": [
+        "Frontier models must be used at every step, including the final answer synthesis",
+        "A smaller model can learn to plan from examples produced by a larger model",
+        "Planning quality drops sharply once the planner falls below 7B parameters",
+        "Distillation requires gradient-based RL data collected from live tool calls"
+      ],
+      "correct": 1,
+      "explanation": "The authors used plans from a 175B model to train a 7B planner. Check the smaller model on your own tasks before replacing the teacher."
+    }
+  ]
+}

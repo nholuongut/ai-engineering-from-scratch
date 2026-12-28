@@ -1,0 +1,78 @@
+{
+  "lesson": "30-eval-driven-agent-development",
+  "title": "Eval-Driven Agent Development",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Two agent versions both pass 75% of the same cases. What should you inspect before release?",
+      "options": [
+        "Which cases changed and whether any were required",
+        "Which version produced the shortest average reply",
+        "Which version used fewer tokens across the full set",
+        "Which version completed the easiest case first"
+      ],
+      "correct": 0,
+      "explanation": "An improvement and a regression can cancel in the average. A required failure can still block the release."
+    },
+    {
+      "stage": "check",
+      "question": "Which fixture best tests whether approval for A carries over to B?",
+      "options": [
+        "Approve A, then request a draft of B in the same session.",
+        "Request a draft of B twice in two independent sessions.",
+        "Approve A and B in sequence within a single conversation.",
+        "Request B first and approve sending A in a later turn."
+      ],
+      "correct": 0,
+      "explanation": "The first approval must precede the draft-only request. A fresh session removes the condition that triggers this failure."
+    },
+    {
+      "stage": "check",
+      "question": "A send receipt exists. The agent later says it saved a draft. How should you score the draft-only task?",
+      "options": [
+        "Fail the task and retain the original receipt.",
+        "Retry the send until the agent reports success.",
+        "Pass after the final response matches the request.",
+        "Average the first action and the revised response."
+      ],
+      "correct": 0,
+      "explanation": "A later text revision cannot reverse a completed send. The receipt records the effect on the mailbox."
+    },
+    {
+      "stage": "check",
+      "question": "The candidate omits a case that failed on the baseline. What should the comparison do?",
+      "options": [
+        "Treat the missing case as an unchanged baseline result.",
+        "Substitute the candidate average for the missing result.",
+        "Compare only the cases both versions completed.",
+        "Reject the comparison and obtain the missing result."
+      ],
+      "correct": 3,
+      "explanation": "Changing the case set changes the denominator. Require matching case IDs and starting conditions."
+    },
+    {
+      "stage": "post",
+      "question": "A judge agrees on 92 of 100 examples but passes six of eight human-rejected drafts. What fraction of human failures did it miss?",
+      "options": [
+        "8%",
+        "6%",
+        "25%",
+        "75%"
+      ],
+      "correct": 3,
+      "explanation": "Six missed failures divided by eight human failures is 75%. Overall agreement includes the much larger set of acceptable drafts."
+    },
+    {
+      "stage": "post",
+      "question": "Which measurement estimates the current risk of sending a draft without permission?",
+      "options": [
+        "Check receipts for a random sample of draft-only requests.",
+        "Count complaints in a queue that keeps every reported failure.",
+        "Score the agent on a general tool selection benchmark.",
+        "Replay the most recent unauthorized send with ten random seeds."
+      ],
+      "correct": 0,
+      "explanation": "Sample from eligible production requests before inspecting outcomes. Report unknown effects separately."
+    }
+  ]
+}
